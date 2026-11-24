@@ -23,6 +23,9 @@ rm .bak -r
 
 # remove some files
 rm .config/emacs/elpa/ -r
+rm .config/emacs/package-quickstart.el
+rm .config/emacs/package-quickstart.elc
+rm .config/emacs/tramp
 rm .config/emacs/eln-cache/ -r
 rm .config/emacs/auto-save-list/ -r
 rm .config/emacs/.lsp-session-v1

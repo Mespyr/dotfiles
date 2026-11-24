@@ -50,12 +50,13 @@
 (global-so-long-mode 1)
 
 ;; Smooth scrolling
-(setq
-  redisplay-dont-pause nil
+(setq pixel-scroll-precision-large-scroll-height 20.0
+  scroll-margin 1
   scroll-step 1
-  mouse-wheel-follow-mouse t
-  scroll-preserve-screen-position t
-  mouse-wheel-progressive-speed t)
+  scroll-conservatively 10000
+  scroll-preserve-screen-position 1
+  mouse-wheel-progressive-speed t
+  mouse-wheel-follow-mouse t)
 (pixel-scroll-precision-mode t)
 
 ;; Other small settings
@@ -210,3 +211,5 @@
 ;; These are some custom ELisp files I made.
 (load "~/git/Riki/riki.el" nil t)
 (load "~/git/Ochre/ochre.el" nil t)
+
+(provide 'init)
