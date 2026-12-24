@@ -371,10 +371,11 @@ drawbar(void)
 
 	cc = MIN(cc, nclients);
 	for (c = fc; c < fc + cc; c++) {
-		dc.w = width / cc;
+		dc.w = tabwidth;
 		if (c == sel) {
 			col = dc.sel;
-			dc.w += width % cc;
+			if (nclients > cc)
+				dc.w += width % cc;
 		} else {
 			col = clients[c]->urgent ? dc.urg : dc.norm;
 		}
@@ -382,8 +383,31 @@ drawbar(void)
 		dc.x += dc.w;
 		clients[c]->tabx = dc.x;
 	}
+
+	/* Fill remaining empty bar space on the right */
+	if (dc.x < width) {
+		dc.w = width - dc.x;
+		drawtext("", dc.norm);
+	}
+
 	XCopyArea(dpy, dc.drawable, win, dc.gc, 0, 0, ww, bh, 0, 0);
 	XSync(dpy, False);
+
+	/* cc = MIN(cc, nclients); */
+	/* for (c = fc; c < fc + cc; c++) { */
+	/* 	dc.w = width / cc; */
+	/* 	if (c == sel) { */
+	/* 		col = dc.sel; */
+	/* 		dc.w += width % cc; */
+	/* 	} else { */
+	/* 		col = clients[c]->urgent ? dc.urg : dc.norm; */
+	/* 	} */
+	/* 	drawtext(clients[c]->name, col); */
+	/* 	dc.x += dc.w; */
+	/* 	clients[c]->tabx = dc.x; */
+	/* } */
+	/* XCopyArea(dpy, dc.drawable, win, dc.gc, 0, 0, ww, bh, 0, 0); */
+	/* XSync(dpy, False); */
 }
 
 void

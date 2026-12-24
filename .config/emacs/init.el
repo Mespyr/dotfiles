@@ -50,10 +50,10 @@
 (global-so-long-mode 1)
 
 ;; Smooth scrolling
-(setq pixel-scroll-precision-large-scroll-height 20.0
+(setq pixel-scroll-precision-large-scroll-height 40.0
   scroll-margin 1
   scroll-step 1
-  scroll-conservatively 10000
+  scroll-conservatively 101
   scroll-preserve-screen-position 1
   mouse-wheel-progressive-speed t
   mouse-wheel-follow-mouse t)
@@ -124,6 +124,16 @@
   :custom
   (vertico-cycle t))
 
+;; (use-package vertico-posframe
+;;   :ensure t
+;;   :after vertico
+;;   :init
+;;   (vertico-posframe-mode 1)
+;;   :config
+;;   ;; Optional: Center the floating frame and add a border
+;;   (setq vertico-posframe-poshandler #'posframe-poshandler-frame-center)
+;;   (setq vertico-posframe-border-width 1))
+
 ;; Consult provides many functions which help
 ;; speed up writing code and file/buffer navigation
 (use-package consult
@@ -149,10 +159,10 @@
 
 ;; Oderless provides a fast completion search for Vertico
 (use-package orderless
+  :after vertico
   :custom (completion-styles '(orderless basic)))
 
 ;; I use the lsp-mode package over the built-in Eglot.
-;; (I might switch)
 (use-package lsp-mode
   :defer t
   :commands (lsp lsp-deferred)
@@ -167,16 +177,19 @@
   (lsp-modeline-diagnostics-scope :workspace)
   (lsp-modeline-code-actions-segments nil))
 
+;; flycheck, for on-line errors
+(use-package flycheck
+  :defer t
+  :hook ((lsp-mode . flycheck-mode)
+		 (lsp-mode . flycheck-annotate-mode)
+		 (lsp-mode . flycheck-lsp-mode)))
+
 ;; The tree-sitter package makes code highlighting a lot more readable.
 (use-package tree-sitter
+  :defer t
   :hook (lsp-mode . tree-sitter-hl-mode))
 (use-package tree-sitter-langs :after tree-sitter)
 
-;; flycheck, for on-line
-(use-package flycheck
-  :hook ((lsp-mode . global-flycheck-mode)
-		 (lsp-mode . global-flycheck-annotate-mode)
-		 (lsp-mode . global-flycheck-lsp-mode)))
 
 ;; Vterm is a very fast terminal
 ;; which I can just toggle when I need it.
@@ -211,5 +224,3 @@
 ;; These are some custom ELisp files I made.
 (load "~/git/Riki/riki.el" nil t)
 (load "~/git/Ochre/ochre.el" nil t)
-
-(provide 'init)

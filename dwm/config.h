@@ -30,7 +30,7 @@ static const char *colors[][3]      = {
 /* autostart script */
 static const char *const autostart[] = {
 	"/home/mespyr/git/dotfiles/scripts/dwm_bar.sh", NULL,
-	"feh", "--bg-fill", "/home/mespyr/.config/WALLPAPER.jpg", NULL,
+	"feh", "--bg-fill", "/home/mespyr/git/dotfiles/WALLPAPER.jpg", NULL,
 	"picom", NULL,
 	"setxkbmap", "-option", "ctrl:nocaps", NULL,
 	"xset", "-b", NULL,
@@ -38,8 +38,8 @@ static const char *const autostart[] = {
 };
 
 /* tagging */
-static const char *tags[] = { "1", "2", "3", "4", "5" };
-static const char *alttags[] = { "1̰", "2̰", "3̰", "4̰", "5̰" };
+static const char *tags[] = { "a", "b", "c", "d", "e" };
+static const char *alttags[] = { "a̰", "b̰", "c̰", "d̰", "ḛ" };
 
 static const Rule rules[] = {
 	/* xprop(1):
@@ -55,7 +55,7 @@ static const Rule rules[] = {
 };
 
 /* layout(s) */
-static const float mfact        = 0.70; /* factor of master area size [0.05..0.95] */
+static const float mfact        = 0.65; /* factor of master area size [0.05..0.95] */
 static const int nmaster        = 1;    /* number of clients in master area */
 static const int resizehints    = 0;    /* 1 means respect size hints in tiled resizals */
 static const int lockfullscreen = 0;    /* 1 will force focus on the fullscreen window */
