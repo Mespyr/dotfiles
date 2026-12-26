@@ -29,7 +29,7 @@ static const char *colors[][3]      = {
 
 /* autostart script */
 static const char *const autostart[] = {
-	"/home/mespyr/git/dotfiles/scripts/dwm_bar.sh", NULL,
+	"slstatus", NULL,
 	"feh", "--bg-fill", "/home/mespyr/git/dotfiles/WALLPAPER.jpg", NULL,
 	"picom", NULL,
 	"setxkbmap", "-option", "ctrl:nocaps", NULL,
@@ -78,11 +78,11 @@ static const Layout layouts[] = {
 
 /* commands */
 static const char *dmenucmd[] = { "dmenu_run", NULL };
-static const char *termcmd[]  = { "tabbed", "alacritty", "--embed", NULL };
-/* static const char *termcmd[]  = { "alacritty", NULL }; */
+/* static const char *termcmd[]  = { "tabbed", "alacritty", "--embed", NULL }; */
+static const char *termcmd[]  = { "alacritty", NULL };
 static const char *editorcmd[]  = { "emacs", NULL };
 /* static const char *volumecmd[]  = { "pavucontrol", NULL }; */
-static const char *syscmd[]  = { "/home/mespyr/git/dotfiles/scripts/sys.sh", bg, NULL };
+static const char *syscmd[]  = { "/home/mespyr/git/dotfiles/scripts/sys.sh", NULL };
 
 static const Key keys[] = {
 	/* modifier                     key        function        argument */

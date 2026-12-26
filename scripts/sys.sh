@@ -5,7 +5,7 @@ case "$(printf "KEY\nVOLUME\nSHUTDOWN\nREBOOT\nLOCK\nLOGOUT\nKILL" | dmenu)" in
 	VOLUME) pavucontrol ;;
 	SHUTDOWN) systemctl poweroff ;;
 	REBOOT) systemctl reboot ;;
-	LOCK) i3lock -c $1 ;;
+	LOCK) dm-tool lock ;;
 	LOGOUT) pkill dwm ;;
 	KILL) ps -u "$USER" -o comm | tail -n +2 |  dmenu -p "  " | awk '{print $1}' | xargs -r kill ;;
 	*) exit 1 ;
