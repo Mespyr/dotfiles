@@ -1,8 +1,6 @@
 alacritty
 amd-ucode
 archlinux-keyring
-autoconf
-automake
 base
 bash-completion
 binutils
@@ -29,7 +27,6 @@ grep
 groff
 grub
 gzip
-i2c-tools
 jdk-openjdk
 lib32-vulkan-radeon
 libtool
@@ -39,7 +36,6 @@ linux
 linux-firmware
 linux-headers
 lxappearance
-m4
 make
 minecraft-launcher
 mpv
@@ -59,12 +55,10 @@ sdl3_image
 sed
 steam
 sudo
-texinfo
 ttf-iosevkaterm-nerd
 unzip
 utf8cpp
 vesktop-bin
-vscode-langservers-extracted
 vulkan-radeon
 which
 wine
