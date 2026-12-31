@@ -4,7 +4,7 @@ function COPY {
     set +xe
     [ -f $1 ] && mv $1 .bak
     [ -d $1 ] && mv $1 .bak
-    cp ~/$1 $1 -r
+    cp ~/$1 $1 -rf
     set -xe
 }
 
@@ -12,7 +12,7 @@ function COPY_ROOT {
     set +xe
     [ -f $1 ] && mv $1 .bak
     [ -d $1 ] && mv $1 .bak
-    cp //$1 $1 -r --no-preserve=mode
+    cp //$1 $1 -rf --no-preserve=mode
     set -xe
 }
 

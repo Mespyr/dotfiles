@@ -7,7 +7,6 @@ binutils
 bolt-launcher
 clang
 cmake
-dmidecode
 dosfstools
 efibootmgr
 emacs
@@ -16,7 +15,6 @@ fasm
 feh
 file
 findutils
-fluent-gtk-theme
 fuse2
 gawk
 gcc
